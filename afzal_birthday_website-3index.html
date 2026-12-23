@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090f">
+<title>Happy Birthday, Afzal!</title>
+<style>
+:root{--bg:#09090f;--panel:#14141f;--gold:#f5c76a;--muted:#aaa8b8;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#30213d 0%,#11101a 38%,var(--bg) 75%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+main{position:relative;z-index:2;width:min(900px,92%);margin:auto;padding:55px 0 70px;text-align:center}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-size:.72rem;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(3rem,10vw,6.7rem);line-height:.98;margin:20px 0 12px;font-weight:500;letter-spacing:-.045em}
+h1 span{display:block;color:var(--gold);font-style:italic}
+.subtitle{color:var(--muted);font-size:1.05rem}
+.rule{height:1px;width:100px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:30px auto}
+.card{margin:34px auto 0;max-width:680px;padding:clamp(25px,6vw,52px);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(245,199,106,.25);border-radius:28px;box-shadow:0 25px 90px #0008;backdrop-filter:blur(12px)}
+.cake{font-size:4.4rem;filter:drop-shadow(0 0 22px #f5c76a55);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(1.8rem,5vw,2.6rem);margin:12px 0;color:var(--gold)}
+.message{font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.7;margin:18px auto;max-width:520px}
+.small{color:var(--muted);line-height:1.7}
+button{border:0;border-radius:999px;padding:15px 25px;font-weight:800;letter-spacing:.03em;background:linear-gradient(135deg,#ffe3a0,#d99b36);color:#171018;cursor:pointer;box-shadow:0 10px 30px #d99b3633;transition:transform .2s,filter .2s}
+button:hover{transform:translateY(-3px);filter:brightness(1.08)}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+#surprise{display:none;margin-top:24px;padding:22px;border-radius:18px;background:#09090f88;border:1px solid #ffffff1a;animation:appear .7s ease}
+#surprise.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+footer{margin-top:42px;color:#777586;font-size:.8rem;letter-spacing:.08em}
+.sparkle{color:var(--gold)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<main>
+  <div class="eyebrow">A special day • A special brother</div>
+  <h1>Happy Birthday<span>Afzal</span></h1>
+  <p class="subtitle">Today is all about celebrating you.</p>
+  <div class="rule"></div>
+  <section class="card">
+    <div class="cake" aria-hidden="true">🎂</div>
+    <div class="eyebrow">To my brother from another mother</div>
+    <h2>SHAIK AFZAL</h2>
+    <p class="message"><strong>HAPPIEST BIRTHDAY MERE BHAI ❤️</strong></p>
+    <p class="small">May your year be full of big wins, genuine happiness, unforgettable memories and countless reasons to smile. Keep shining, keep growing, and never stop being the legend you are.</p>
+    <div class="rule"></div>
+    <button id="voiceBtn" type="button">🔊 Hear your birthday wish</button>
+    <p class="small" id="voiceNote" aria-live="polite">Tap to hear your birthday message in a voice.</p>
+    <div style="height:12px"></div>
+    <button id="surpriseBtn" type="button">Open your surprise ✨</button>
+    <div id="surprise" aria-live="polite">
+      <div style="font-size:2rem">🥳 🎁 🥂</div>
+      <h2>One more thing, bhai!</h2>
+      <p class="message">No matter where life takes us, the memories and brotherhood stay forever. Have the best birthday ever!</p>
+      <p class="sparkle">— Your best friend</p>
+    </div>
+  </section>
+  <footer>MADE WITH ❤️ JUST FOR AFZAL</footer>
+</main>
+<script>
+const btn=document.getElementById('surpriseBtn'), surprise=document.getElementById('surprise');
+btn.addEventListener('click',()=>{surprise.classList.add('show');btn.textContent='Surprise opened ❤️';launchConfetti();});
+const voiceBtn=document.getElementById('voiceBtn'), voiceNote=document.getElementById('voiceNote');
+voiceBtn.addEventListener('click',()=>{
+  if(!('speechSynthesis' in window)){voiceNote.textContent='Voice playback is not supported in this browser. Try opening this page in Chrome.';return;}
+  window.speechSynthesis.cancel();
+  const speech=new SpeechSynthesisUtterance('Happiest birthday mere bhai, Shaik Afzal! Allah tumhe hamesha khush rakhe, sehat de, kamyabi de, aur tumhare saare dreams poore hon. Tu hamesha aise hi hasta reh, life mein khoob aage badh. Thanks for being an amazing best friend. Enjoy your day, bhai! Once again, happiest birthday!');
+  speech.lang='hi-IN'; speech.rate=0.92; speech.pitch=1;
+  const voices=window.speechSynthesis.getVoices();
+  const hindiVoice=voices.find(v=>v.lang.toLowerCase().startsWith('hi'));
+  if(hindiVoice) speech.voice=hindiVoice;
+  speech.onstart=()=>{voiceBtn.textContent='🔊 Playing birthday wish…';voiceNote.textContent='Your birthday wish is playing.';};
+  speech.onend=()=>{voiceBtn.textContent='🔊 Hear your birthday wish again';voiceNote.textContent='Hope he loves the surprise!';};
+  speech.onerror=()=>{voiceBtn.textContent='🔊 Try voice wish again';voiceNote.textContent='Voice playback could not start. Try Chrome and check your device volume.';};
+  window.speechSynthesis.speak(speech);
+});
+const canvas=document.getElementById('confetti'),ctx=canvas.getContext('2d');let bits=[];
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',resize);resize();
+function launchConfetti(){
+ const colors=['#f5c76a','#ffffff','#bd8bff','#ff8fa3','#8ee3cf'];
+ for(let i=0;i<150;i++)bits.push({x:innerWidth/2,y:innerHeight*.38,vx:(Math.random()-.5)*10,vy:Math.random()*-9-3,g:.16,size:Math.random()*6+3,life:110,color:colors[i%colors.length],rot:Math.random()*6});
+}
+function frame(){ctx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.life-->0);for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=b.g;b.rot+=.08;ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.fillStyle=b.color;ctx.fillRect(-b.size/2,-b.size/2,b.size,b.size*.65);ctx.restore()}requestAnimationFrame(frame)}
+frame();
+</script>
+</body>
+</html>
